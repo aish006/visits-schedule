@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Visit Reminder</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    margin: 0;
+    padding: 25px;
+    color: #222;
+}
+
+.container {
+    max-width: 700px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000012;
+}
+
+h2 {
+    text-align: center;
+    color: #173b35;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+}
+
+.visit {
+    background: #f7f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+    border-left: 4px solid #168b61;
+    line-height: 1.8;
+}
+
+.visit h3 {
+    margin: 0 0 8px;
+    color: #168b61;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #168b61;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #106d4b;
+}
+
+.hidden {
+    display: none;
+}
+
+.note {
+    color: #777;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ADMIN PAGE -->
+
+<div class="container" id="adminPage">
+
+    <h2>Site Visit Reminder</h2>
+
+    <p class="subtitle">
+        Send today's scheduled site visits through WhatsApp.
+    </p>
+
+    <button onclick="sendReminder()">
+        Send Visit Reminder on WhatsApp
+    </button>
+
+    <p class="note">
+        The WhatsApp message will contain a link to the visit schedule.
+    </p>
+
+</div>
+
+
+<!-- CUSTOMER VISIT LIST PAGE -->
+
+<div class="container hidden" id="visitPage">
+
+    <h2>Today's Site Visits</h2>
+
+    <p class="subtitle">
+        Royal Architecture | Scheduled Customer Visits
+    </p>
+
+    <div id="visitList"></div>
+
+    <p class="note">
+        Please check the visit timings and coordinate accordingly.
+    </p>
+
+</div>
+
+
+<script>
+
+// ==================================
+// EDIT YOUR DAILY VISIT DETAILS HERE
+// ==================================
+
+const WHATSAPP_NUMBER = "919036703539";
+
+// IMPORTANT: Replace this with your published webpage URL
+const WEBSITE_URL = "https://your-website.com/visit-reminder.html";
+
+const visits = [
+
+    {
+        name: "Prasanna",
+        phone: "9731940477",
+        location: "Bangalore",
+        service: "Old Home Renovation",
+        time: "10:00 AM"
+    },
+
+    {
+        name: "Ramesh",
+        phone: "9036979558",
+        location: "Near Tin Factory",
+        service: "Home Renovation",
+        time: "12:00 PM"
+    },
+
+    {
+        name: "Customer 3",
+        phone: "9876543210",
+        location: "JP Nagar",
+        service: "Interior Design",
+        time: "03:00 PM"
+    }
+
+];
+
+
+// ==================================
+// DISPLAY CUSTOMER VISIT LIST
+// ==================================
+
+function displayVisits() {
+
+    const visitList = document.getElementById("visitList");
+
+    visitList.innerHTML = "";
+
+    visits.forEach((visit, index) => {
+
+        visitList.innerHTML += `
+            <div class="visit">
+
+                <h3>${index + 1}. ${visit.name}</h3>
+
+                <b>Phone:</b> ${visit.phone}<br>
+
+                <b>Location:</b> ${visit.location}<br>
+
+                <b>Service:</b> ${visit.service}<br>
+
+                <b>Visit Time:</b> ${visit.time}
+
+            </div>
+        `;
+
+    });
+
+}
+
+
+// ==================================
+// SEND WHATSAPP REMINDER
+// ==================================
+
+function sendReminder() {
+
+    // Automatically gets the current published HTML page URL
+    const visitLink =
+        window.location.origin +
+        window.location.pathname +
+        "?view=visits";
+
+    const message =
+        "Hello Sir,\n\n" +
+        "Today's scheduled site visits are ready.\n\n" +
+        "Click below to view the complete visit list:\n\n" +
+        visitLink +
+        "\n\nThank you,\nRoyal Architecture";
+
+    const whatsappURL =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
+
+</script>
+
+</body>
+</html>
