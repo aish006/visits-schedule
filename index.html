@@ -132,7 +132,7 @@ button:hover {
 const WHATSAPP_NUMBER = "919036703539";
 
 // IMPORTANT: Replace this with your published webpage URL
-const WEBSITE_URL = "https://your-website.com/visit-reminder.html";
+const WEBSITE_URL = "https://aish006.github.io/visits-schedule/";
 
 const visits = [
 
@@ -223,6 +223,26 @@ function sendReminder() {
 
     window.open(whatsappURL, "_blank");
 }
+
+// ==================================
+// SHOW VISIT LIST WHEN LINK IS CLICKED
+// ==================================
+
+window.addEventListener("DOMContentLoaded", function () {
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("view") === "visits") {
+
+        document.getElementById("adminPage").style.display = "none";
+
+        document.getElementById("visitPage").style.display = "block";
+
+        displayVisits();
+
+    }
+
+});
 
 </script>
 
