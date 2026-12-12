@@ -45,6 +45,7 @@ h2 {
     margin: 14px 0;
     border-left: 4px solid #168b61;
     line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 .visit h3 {
@@ -131,17 +132,14 @@ button:hover {
 
 const WHATSAPP_NUMBER = "919036703539";
 
-// IMPORTANT: Replace this with your published webpage URL
-const WEBSITE_URL = "https://aish006.github.io/visits-schedule/";
-
 const visits = [
 
     {
         name: "venkatesh k",
         phone: "9590648282",
         location: "old airport road Bangalore",
-        service: "g plus 2 house there , renovation only groundfloor",
-        
+        service: "g plus 2 house there, renovation only groundfloor",
+        time: "To be confirmed"
     },
 
     {
@@ -149,23 +147,23 @@ const visits = [
         phone: "9980452617",
         location: "Babusapalya, Bangalore",
         service: "Home Renovation 2014-constructed house",
-        
+        time: "To be confirmed"
     },
 
     {
         name: "nagaveni parol",
         phone: "9886323483",
         location: "nagasandra",
-        service: "2017 building 30 *40 site 1st floor needed renovation and interior",
-        
-    }
+        service: "2017 building 30 * 40 site, 1st floor needed renovation and interior",
+        time: "To be confirmed"
+    },
 
-     {
+    {
         name: "---",
         phone: "9916384552",
         location: "whitefield",
-        service: " old home renovation,convert 1 bhk house to duplex",
-        
+        service: "Old home renovation, convert 1 BHK house to duplex",
+        time: "To be confirmed"
     }
 
 ];
@@ -210,7 +208,6 @@ function displayVisits() {
 
 function sendReminder() {
 
-    // Automatically gets the current published HTML page URL
     const visitLink =
         window.location.origin +
         window.location.pathname +
@@ -230,7 +227,9 @@ function sendReminder() {
         encodeURIComponent(message);
 
     window.open(whatsappURL, "_blank");
+
 }
+
 
 // ==================================
 // SHOW VISIT LIST WHEN LINK IS CLICKED
