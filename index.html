@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Site Visit Reminder</title>
+<title>Royal Architecture - Follow-up Reminder</title>
 
 <style>
 * {
@@ -15,13 +15,13 @@ body {
     font-family: Arial, sans-serif;
     background: #f3f5f9;
     margin: 0;
-    padding: 25px;
+    padding: 20px;
     color: #222;
 }
 
 .container {
-    max-width: 700px;
-    margin: 30px auto;
+    max-width: 750px;
+    margin: 25px auto;
     background: white;
     padding: 25px;
     border-radius: 12px;
@@ -31,11 +31,33 @@ body {
 h2 {
     text-align: center;
     color: #173b35;
+    margin-bottom: 8px;
 }
 
 .subtitle {
     text-align: center;
     color: #777;
+    font-size: 15px;
+}
+
+.section-title {
+    color: white;
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin-top: 25px;
+    font-size: 19px;
+}
+
+.quotation {
+    background: #d97706;
+}
+
+.call {
+    background: #2563eb;
+}
+
+.missing {
+    background: #dc2626;
 }
 
 .visit {
@@ -79,6 +101,15 @@ button:hover {
     text-align: center;
     margin-top: 15px;
 }
+
+.footer {
+    text-align: center;
+    color: #173b35;
+    font-weight: bold;
+    margin-top: 25px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
 </style>
 </head>
 
@@ -88,137 +119,240 @@ button:hover {
 
 <div class="container" id="adminPage">
 
-    <h2>Site Visit Reminder</h2>
+    <h2>Royal Architecture</h2>
+
+    <h2>Follow-up Reminder</h2>
 
     <p class="subtitle">
-        Send tomorrow's scheduled site visits through WhatsApp.
+        Send quotation, call and site visit reminders through WhatsApp.
     </p>
 
     <button onclick="sendReminder()">
-        Send Visit Reminder on WhatsApp
+        Send Reminder on WhatsApp
     </button>
 
     <p class="note">
-        The WhatsApp message will contain a link to the visit schedule.
+        The WhatsApp message will contain a link to the complete reminder list.
     </p>
 
 </div>
 
 
-<!-- CUSTOMER VISIT LIST PAGE -->
+<!-- REMINDER LIST PAGE -->
 
 <div class="container hidden" id="visitPage">
 
-    <h2>Tomorrow's Site Visits</h2>
+    <h2>Royal Architecture</h2>
 
     <p class="subtitle">
-        Royal Architecture | Scheduled Customer Visits
+        Pending Follow-up & Site Visit Reminders
     </p>
 
     <div id="visitList"></div>
 
-    <p class="note">
-        Royal Architecture Bangalore.
-    </p>
+    <div class="footer">
+        Royal Architecture Bangalore
+    </div>
 
 </div>
 
 
 <script>
 
-// ==================================
-// EDIT YOUR DAILY VISIT DETAILS HERE
-// ==================================
+// ======================================
+// WHATSAPP NUMBER
+// ======================================
 
 const WHATSAPP_NUMBER = "919036703539";
 
-const visits = [
+
+// ======================================
+// QUOTATION REMINDERS
+// ======================================
+
+const quotations = [
 
     {
-        name: "venkatesh k",
-        phone: "9590648282",
-        location: "old airport road Bangalore",
-        service: "g plus 2 house there, renovation only groundfloor",
-        time: "To be confirmed"
+        name: "Customer 1",
+        phone: "7892986898",
+        location: "Bangalore",
+        service: "Interior design",
+        status: "All details shared. Quotation needs to be given."
     },
 
     {
-        name: "---",
-        phone: "9980452617",
-        location: "Babusapalya, Bangalore",
-        service: "Home Renovation 2014-constructed house",
-        time: "To be confirmed"
+        name: "Mahesh",
+        phone: "8722334444",
+        location: "Not specified",
+        service: "Quotation",
+        status: "Quotation needs to be given."
     },
 
     {
-        name: "nagaveni parol",
-        phone: "9886323483",
-        location: "nagasandra",
-        service: "2017 building 30 * 40 site, 1st floor needed renovation and interior",
-        time: "To be confirmed"
-    },
-
-    {
-        name: "---",
-        phone: "9916384552",
-        location: "whitefield",
-        service: "Old home renovation, convert 1 BHK house to duplex",
-        time: "To be confirmed"
+        name: "Customer 3",
+        phone: "9845910842",
+        location: "TC Palya, KR Puram",
+        service: "Interior design",
+        status: "Call completed. Customer has shared the floor plan."
     }
 
 ];
 
 
-// ==================================
-// DISPLAY CUSTOMER VISIT LIST
-// ==================================
+// ======================================
+// CALL STATUS
+// ======================================
 
-function displayVisits() {
+const calls = [
 
-    const visitList = document.getElementById("visitList");
+    {
+        name: "Sunil Kumar",
+        phone: "7353555000",
+        location: "Rajajinagar",
+        service: "Old home renovation",
+        status: "Customer has shared the location."
+    }
 
-    visitList.innerHTML = "";
+];
 
-    visits.forEach((visit, index) => {
 
-        visitList.innerHTML += `
+// ======================================
+// VISIT MISSING
+// ======================================
+
+const missingVisits = [
+
+    {
+        name: "Venkatesh K",
+        phone: "9590648282",
+        location: "Old Airport Road, Bangalore",
+        service: "G+2 house. Renovation required only for the ground floor.",
+        status: "Site visit pending."
+    },
+
+    {
+        name: "Murali Krishna",
+        phone: "9902375692",
+        location: "Chikkabanavara, Bangalore",
+        service: "Old house renovation",
+        status: "Site visit pending."
+    },
+
+    {
+        name: "Balaram",
+        phone: "9880686167",
+        location: "RR Nagar, Bangalore",
+        service: "House renovation. Site size 60 × 40.",
+        status: "Site visit pending."
+    },
+
+    {
+        name: "Customer 4",
+        phone: "9958783285",
+        location: "CV Raman Nagar",
+        service: "Old flat renovation",
+        status: "Site visit pending."
+    }
+
+];
+
+
+// ======================================
+// DISPLAY CUSTOMER DETAILS
+// ======================================
+
+function displaySection(title, className, data) {
+
+    let html = `
+        <h3 class="section-title ${className}">
+            ${title}
+        </h3>
+    `;
+
+    data.forEach((customer, index) => {
+
+        html += `
             <div class="visit">
 
-                <h3>${index + 1}. ${visit.name}</h3>
+                <h3>${index + 1}. ${customer.name}</h3>
 
-                <b>Phone:</b> ${visit.phone}<br>
+                <b>Phone:</b>
+                <a href="tel:+91${customer.phone}">
+                    +91 ${customer.phone}
+                </a>
+                <br>
 
-                <b>Location:</b> ${visit.location}<br>
+                <b>Location:</b> ${customer.location}<br>
 
-                <b>Service:</b> ${visit.service}<br>
+                <b>Service:</b> ${customer.service}<br>
 
-                <b>Visit Time:</b> ${visit.time}
+                <b>Status:</b> ${customer.status}
 
             </div>
         `;
 
     });
 
+    return html;
 }
 
 
-// ==================================
+// ======================================
+// DISPLAY ALL REMINDERS
+// ======================================
+
+function displayReminders() {
+
+    const reminderList = document.getElementById("visitList");
+
+    reminderList.innerHTML =
+
+        displaySection(
+            "1. Quotation Pending",
+            "quotation",
+            quotations
+        ) +
+
+        displaySection(
+            "2. Call Status",
+            "call",
+            calls
+        ) +
+
+        displaySection(
+            "3. Visit Missing",
+            "missing",
+            missingVisits
+        );
+
+}
+
+
+// ======================================
 // SEND WHATSAPP REMINDER
-// ==================================
+// ======================================
 
 function sendReminder() {
 
-    const visitLink =
+    const reminderLink =
         window.location.origin +
         window.location.pathname +
         "?view=visits";
 
     const message =
         "Hello Sir,\n\n" +
-        "Reminder of tomorrow's site visits.\n\n" +
-        "Click below to view the complete visit list:\n\n" +
-        visitLink +
-        "\n\nThank you,\nAishwarya";
+
+        "*Royal Architecture - Follow-up Reminder*\n\n" +
+
+        "1. Quotation Pending: 3\n" +
+        "2. Call Status: 1\n" +
+        "3. Visit Missing: 4\n\n" +
+
+        "Please check the complete customer details using the link below:\n\n" +
+
+        reminderLink +
+
+        "\n\nThank you,\nAishwarya\nRoyal Architecture";
 
     const whatsappURL =
         "https://wa.me/" +
@@ -231,13 +365,14 @@ function sendReminder() {
 }
 
 
-// ==================================
-// SHOW VISIT LIST WHEN LINK IS CLICKED
-// ==================================
+// ======================================
+// OPEN REMINDER PAGE DIRECTLY
+// ======================================
 
 window.addEventListener("DOMContentLoaded", function () {
 
-    const params = new URLSearchParams(window.location.search);
+    const params =
+        new URLSearchParams(window.location.search);
 
     if (params.get("view") === "visits") {
 
@@ -245,7 +380,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
         document.getElementById("visitPage").style.display = "block";
 
-        displayVisits();
+        displayReminders();
 
     }
 
@@ -255,3 +390,4 @@ window.addEventListener("DOMContentLoaded", function () {
 
 </body>
 </html>
+
